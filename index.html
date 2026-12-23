@@ -8,8 +8,13 @@
     content="La Skola — Restaurant à Louvain-la-Neuve. Académie des saveurs, carte cosmopolite, événements privés. Grand Place 39.">
   <meta name="theme-color" content="#00382C">
   <title>La Skola — Académie des Saveurs | Louvain-la-Neuve</title>
-  <link rel="stylesheet" href="style.css?v=2.7">
-  <link rel="icon" href="https://laskola.be/wp-content/uploads/2025/02/cropped-TUMBNAIL-SKOLA-32x32.png">
+  <link rel="stylesheet" href="style.css?v=3.0">
+  <!-- Habillage de Noel : supprimer cette ligne apres les fetes -->
+  <link rel="stylesheet" href="noel.css?v=1">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="favicon-16.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <!-- Font Awesome for icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 </head>
@@ -26,7 +31,7 @@
     </a>
     <div class="navbar-links" id="navLinks">
       <a href="#accueil">Accueil</a>
-      <a href="#menu">La Carte</a>
+      <a href="carte/index.html">La Carte</a>
       <a href="#lunchs">Lunchs</a>
       <a href="#plat-phare">Plat Brasserie</a>
       <a href="#events">Événements</a>
@@ -43,7 +48,7 @@
   <!-- Mobile Menu Overlay -->
   <div class="mobile-menu" id="mobileMenu">
     <a href="#accueil">Accueil</a>
-    <a href="#menu">La Carte</a>
+    <a href="carte/index.html">La Carte</a>
     <a href="#lunchs">Lunchs</a>
     <a href="#plat-phare">Plat Brasserie</a>
     <a href="#events">Événements</a>
@@ -66,6 +71,27 @@
         <a href="#about" class="btn btn-outline">Notre Histoire</a>
       </div>
     </div>
+    </div>
+  </section>
+
+  <div class="transition-line"></div>
+
+  <!-- ========== RECRUTEMENT ========== -->
+  <section class="recrutement" id="recrutement" data-theme="dark">
+    <div class="container">
+      <div class="recrutement-card reveal-scale">
+        <span class="recrutement-tag">Nous recrutons</span>
+        <h2 class="recrutement-title">Personnel de cuisine <em>expérimenté</em></h2>
+        <p class="recrutement-text">Homme ou femme, sérieux et motivé ? Rejoignez l'équipe de La Skola.</p>
+        <div class="recrutement-coords">
+          <p class="recrutement-coord"><span>Envoyez votre CV à</span>
+            <a href="mailto:info@laskola.be">info@laskola.be</a></p>
+          <p class="recrutement-coord"><span>Ou appelez-nous au</span>
+            <a href="tel:+3210227868">010 22 78 68</a></p>
+        </div>
+        <p class="recrutement-note">Ou présentez-vous sur place, de <strong>11h à 12h</strong> et de
+          <strong>14h à 16h</strong></p>
+      </div>
     </div>
   </section>
 
@@ -123,36 +149,33 @@
       <h2 class="section-title reveal" style="color:#fff;">Découvrez notre <em>Carte</em></h2>
       <p class="section-text reveal">
         Pour les amoureux de la bonne cuisine, notre carte propose des spécialités et plats revisités avec créativité.
-        Cliquez pour explorer.
       </p>
 
-      <div class="menu-cards-grid">
-        <!-- Card 1: La Carte -->
-        <div class="menu-card reveal-scale" data-menu="la-carte">
-          <div class="menu-card-inner">
-            <img src="img/cartes-plats.webp" alt="La Carte de La Skola">
-            <div class="menu-card-overlay">
-              <h3 class="menu-card-label">La Carte</h3>
-              <span class="menu-card-hint">Cliquez pour ouvrir <span class="arrow">→</span></span>
-            </div>
-          </div>
-        </div>
-        <!-- Card 2: Carte des vins -->
-        <div class="menu-card reveal-scale" data-menu="vins">
-          <div class="menu-card-inner">
-            <img src="img/cartes-vins.webp" alt="Carte des Vins">
-            <div class="menu-card-overlay">
-              <h3 class="menu-card-label">Carte des Vins</h3>
-              <span class="menu-card-hint">Cliquez pour ouvrir <span class="arrow">→</span></span>
-            </div>
-          </div>
-        </div>
+      <!-- Carte servie en texte sur /carte — source de vérité unique des plats et des prix. -->
+      <div class="menu-invite reveal-scale">
+        <ul class="menu-invite-cats">
+          <li>Entrées à partager</li>
+          <li>Salades</li>
+          <li>Pâtes</li>
+          <li>Poissons</li>
+          <li>Plats</li>
+          <li>Desserts</li>
+          <li>Crêpes &amp; Gaufres</li>
+          <li>Vins</li>
+        </ul>
+        <p class="menu-invite-note">Plus de 50 préparations</p>
+        <a href="carte/index.html" class="btn btn-primary menu-invite-cta">Voir la carte <i class="fas fa-arrow-right"
+            style="font-size:0.7rem"></i></a>
       </div>
     </div>
   </section>
 
-  <!-- Menu Modal -->
-  <div class="menu-modal" id="menuModal">
+  <!-- Menu Modal — LEGACY / INACTIF depuis le passage à /carte.
+       Plus aucun élément .menu-card n'existe : ce modal ne peut plus être ouvert
+       et `menuData` dans script.js n'est plus lu. La source de vérité unique des
+       plats et des prix est carte/index.html. Ne pas remettre de prix ici.
+       (Bloc conservé volontairement — à supprimer avec menuData au prochain nettoyage.) -->
+  <div class="menu-modal" id="menuModal" hidden>
     <div class="menu-modal-backdrop" id="menuModalBackdrop"></div>
     <div class="menu-modal-content">
       <button class="menu-modal-close" id="menuModalClose">✕</button>
@@ -180,27 +203,27 @@
         <div class="lunch-card reveal">
           <div class="lunch-day">Lundi</div>
           <div class="lunch-dish">Steak "Irish Beef"</div>
-          <div class="lunch-desc">Sauce au poivre vert, salade et frites</div>
+          <div class="lunch-desc">Sauce béarnaise ou poivre vert, salade et frites</div>
         </div>
         <div class="lunch-card reveal">
           <div class="lunch-day">Mardi</div>
-          <div class="lunch-dish">Poulet des Caraïbes</div>
-          <div class="lunch-desc">Mijoté de poulet savoureux et son riz exotique</div>
+          <div class="lunch-dish">Magrets de canard à l'orange</div>
+          <div class="lunch-desc">Gratin de pommes de terre</div>
         </div>
         <div class="lunch-card reveal">
           <div class="lunch-day">Mercredi</div>
-          <div class="lunch-dish">Saltimbocca de Veau</div>
-          <div class="lunch-desc">Aux épinards, copeaux de parmesan et tagliatelles fraîches</div>
+          <div class="lunch-dish">Bœuf et lardons mijotés</div>
+          <div class="lunch-desc">Purée de pommes de terre et légumes</div>
         </div>
         <div class="lunch-card reveal">
           <div class="lunch-day">Jeudi</div>
-          <div class="lunch-dish">Agneau Tandoori</div>
-          <div class="lunch-desc">Raïta au concombre et au yaourt, chou-fleur, petits pois et riz</div>
+          <div class="lunch-dish">Fermé</div>
+          <div class="lunch-desc"></div>
         </div>
         <div class="lunch-card reveal">
           <div class="lunch-day">Vendredi</div>
-          <div class="lunch-dish">Rigatoni aux Scampis</div>
-          <div class="lunch-desc">Courgettes, tomates cerises poêlées, ail, crème et basilic frais</div>
+          <div class="lunch-dish">Fermé</div>
+          <div class="lunch-desc"></div>
         </div>
       </div>
     </div>
@@ -300,18 +323,25 @@
           <form class="booking-form" action="contact.php" method="POST">
             <div class="form-row">
               <div class="form-group">
-                <input type="text" id="prenom" name="prenom" placeholder="Prénom" required>
+                <input type="text" id="prenom" name="prenom" placeholder="Prénom" required minlength="2" maxlength="50"
+                  autocomplete="given-name" pattern="[A-Za-zÀ-ÖØ-öø-ÿ' \-]{2,50}"
+                  title="Lettres uniquement (2 à 50 caractères)">
               </div>
               <div class="form-group">
-                <input type="text" id="nom" name="nom" placeholder="Nom" required>
+                <input type="text" id="nom" name="nom" placeholder="Nom" required minlength="2" maxlength="50"
+                  autocomplete="family-name" pattern="[A-Za-zÀ-ÖØ-öø-ÿ' \-]{2,50}"
+                  title="Lettres uniquement (2 à 50 caractères)">
               </div>
             </div>
             <div class="form-row">
               <div class="form-group">
-                <input type="tel" id="telephone" name="telephone" placeholder="Téléphone" required>
+                <input type="tel" id="telephone" name="telephone" placeholder="Téléphone" required maxlength="20"
+                  autocomplete="tel" inputmode="tel" pattern="\+?[0-9 \.\/\(\)\-]{9,20}"
+                  title="Exemple : 0477 12 34 56 ou +32 477 12 34 56">
               </div>
               <div class="form-group">
-                <input type="email" id="email" name="email" placeholder="Email" required>
+                <input type="email" id="email" name="email" placeholder="Email" required maxlength="100"
+                  autocomplete="email">
               </div>
             </div>
             <div class="form-row">
@@ -332,14 +362,32 @@
                 <input type="date" id="date" name="date">
               </div>
               <div class="form-group">
-                <input type="time" id="heure" name="heure">
+                <input type="time" id="heure" name="heure" min="10:00" max="23:00">
               </div>
             </div>
             <div class="form-group">
-              <textarea id="message" name="message" rows="3" placeholder="Votre message ou demande spéciale..." required></textarea>
+              <textarea id="message" name="message" rows="3" placeholder="Votre message ou demande spéciale..." required
+                minlength="10" maxlength="2000"></textarea>
             </div>
+            <!-- Anti-spam : champ invisible (un robot le remplit, un humain ne le voit pas) + heure d'ouverture de la page -->
+            <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+              <label for="site_web">Ne pas remplir ce champ</label>
+              <input type="text" id="site_web" name="site_web" tabindex="-1" autocomplete="off">
+            </div>
+            <input type="hidden" id="t" name="t" value="">
             <button type="submit" class="btn btn-gold w-100" style="width: 100%; border: none; cursor: pointer;">Envoyer la demande</button>
           </form>
+          <script>
+            (function () {
+              document.getElementById("t").value = Date.now();
+              var d = new Date(), pad = function (n) { return (n < 10 ? "0" : "") + n; };
+              var jour = d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+              var max = (d.getFullYear() + 1) + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate());
+              var champDate = document.getElementById("date");
+              champDate.min = jour;
+              champDate.max = max;
+            })();
+          </script>
         </div>
       </div>
     </div>
@@ -360,7 +408,7 @@
           <div class="footer-links">
             <a href="#accueil">Accueil</a>
             <a href="#about">Le Restaurant</a>
-            <a href="#menu">La Carte</a>
+            <a href="carte/index.html">La Carte</a>
             <a href="#lunchs">Plats du Jour</a>
             <a href="#events">Événements</a>
           </div>
@@ -398,7 +446,7 @@
     </div>
   </footer>
 
-  <script src="script.js?v=2.7"></script>
+  <script src="script.js?v=3.0"></script>
 </body>
 
 </html>

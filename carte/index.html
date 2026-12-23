@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>La Carte &amp; les Boissons — La Skola, Brasserie à Louvain-la-Neuve</title>
+  <meta name="description"
+    content="La carte de La Skola, brasserie Grand Place 39 à Louvain-la-Neuve : entrées à partager, salades, pâtes, poissons, plats, desserts, crêpes &amp; gaufres, et la carte des boissons — softs, cocktails, bières, vins, thés et boissons chaudes. Prix à jour.">
+  <meta name="theme-color" content="#00382C">
+  <link rel="canonical" href="https://laskola.be/carte">
+  <link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="../favicon-16.png">
+  <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+
+  <style>
+    /* ==========================================================================
+       La Skola — Carte (page autonome, zéro ressource externe)
+       Palette et tokens repris de style.css pour rester cohérent avec le site.
+       Les familles de polices sont nommées à l'identique : si le visiteur a déjà
+       visité laskola.be, les webfonts sont servies depuis son cache ; sinon on
+       retombe proprement sur les polices système. Aucune requête réseau.
+       ========================================================================== */
+
+    :root {
+      --color-primary: #00382C;
+      --color-bg-dark: #1a1a18;
+      --color-gold: #C9A96E;
+      --color-gold-light: #E2D1A8;
+      --color-cream: #F2EDE3;
+      --color-muted: #C3BBAC;
+      --font-heading: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --rule: rgba(201, 169, 110, 0.28);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--color-bg-dark);
+      color: var(--color-cream);
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.5;
+    }
+
+    /* Un fin liseré doré rappelant l'encadrement des cartes reliées */
+    .sheet {
+      max-width: 46rem;
+      margin: 0 auto;
+      padding: 0 1rem 3rem;
+    }
+
+    /* ---------- En-tête compact ---------- */
+    .masthead {
+      background: var(--color-primary);
+      text-align: center;
+      padding: 1.25rem 1rem 1.1rem;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    /* La marque ramène à l'accueil */
+    .brand {
+      display: block;
+      text-decoration: none;
+      border-radius: 6px;
+    }
+
+    .brand:focus-visible {
+      outline: 2px solid var(--color-gold);
+      outline-offset: 4px;
+    }
+
+    .sunburst {
+      display: block;
+      width: 76px;
+      height: 30px;
+      margin: 0 auto 0.4rem;
+    }
+
+    .wordmark {
+      font-family: var(--font-heading);
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      line-height: 1;
+      margin: 0;
+      color: var(--color-gold-light);
+      text-transform: uppercase;
+    }
+
+    .wordmark span {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.42em;
+      text-indent: 0.42em;
+      margin-top: 0.45rem;
+      color: var(--color-gold);
+    }
+
+    /* ---------- Navigation du site ---------- */
+    .sitenav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.1rem;
+      margin-top: 0.85rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid rgba(201, 169, 110, 0.22);
+    }
+
+    .sitenav a {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+      padding: 0.3rem 0.55rem;
+      border-radius: 50px;
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--color-cream);
+    }
+
+    .sitenav a:hover,
+    .sitenav a:focus-visible {
+      color: var(--color-gold-light);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .sitenav .nav-cta {
+      color: #0E2A22;
+      background: var(--color-gold);
+    }
+
+    .sitenav .nav-cta:hover,
+    .sitenav .nav-cta:focus-visible {
+      background: var(--color-gold-light);
+      color: #0E2A22;
+    }
+
+    /* ---------- Onglets collants ---------- */
+    .tabs {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      display: flex;
+      gap: 0.5rem;
+      padding: 0.55rem 1rem;
+      /* opaque : le contenu ne doit jamais transparaître sous la barre collante */
+      background: var(--color-bg-dark);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .tabs a {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      /* le flex supprime l'espace entre « Carte des » et « Plats » : on le rétablit */
+      gap: 0.3em;
+      min-height: 46px;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--rule);
+      border-radius: 50px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--color-gold-light);
+      background: transparent;
+    }
+
+    .tabs a:hover,
+    .tabs a:focus-visible {
+      background: var(--color-gold);
+      border-color: var(--color-gold);
+      color: #14140F;
+    }
+
+    /* Flèche de retour : largeur fixe, ne mange pas la place des onglets */
+    .tabs .tab-back {
+      flex: none;
+      width: 46px;
+      padding: 0;
+      font-size: 1.15rem;
+      line-height: 1;
+    }
+
+    /* « Carte des » n'apparaît que si la place le permet */
+    .t-long {
+      display: none;
+    }
+
+    @media (min-width: 26rem) {
+      .t-long {
+        display: inline;
+      }
+    }
+
+    /* ---------- Titres de carte ---------- */
+    .card-head {
+      text-align: center;
+      padding-top: 2.4rem;
+      /* décale l'ancre sous les onglets collants */
+      scroll-margin-top: 4.5rem;
+    }
+
+    h1,
+    h2 {
+      font-family: var(--font-heading);
+      font-weight: 500;
+      color: var(--color-gold-light);
+      margin: 0;
+    }
+
+    /* Le seul h1 de la page est le bandeau de marque : il est habillé par .wordmark. */
+
+    h2 {
+      font-size: 1.5rem;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    .rule {
+      width: 74px;
+      height: 1px;
+      margin: 0.85rem auto 0;
+      background: linear-gradient(90deg, transparent, var(--color-gold), transparent);
+      position: relative;
+    }
+
+    .rule::before {
+      content: '◆';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      font-size: 0.45rem;
+      color: var(--color-gold);
+      background: var(--color-bg-dark);
+      padding: 0 0.45rem;
+    }
+
+    .intro {
+      margin: 0.9rem 0 0;
+      font-size: 1rem;
+      color: var(--color-muted);
+    }
+
+    /* ---------- Accordéons de catégorie ---------- */
+    details {
+      border-bottom: 1px solid rgba(201, 169, 110, 0.18);
+    }
+
+    details:first-of-type {
+      border-top: 1px solid rgba(201, 169, 110, 0.18);
+    }
+
+    summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      min-height: 52px;
+      padding: 0.85rem 0.25rem;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary h3 {
+      font-family: var(--font-heading);
+      font-size: 1.22rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--color-gold);
+      margin: 0;
+    }
+
+    /* Chevron en CSS pur — aucune icône à télécharger */
+    .chev {
+      flex: none;
+      width: 9px;
+      height: 9px;
+      border-right: 1.5px solid var(--color-gold);
+      border-bottom: 1.5px solid var(--color-gold);
+      transform: rotate(45deg) translate(-2px, -2px);
+      transition: transform 0.2s ease;
+    }
+
+    details[open] .chev {
+      transform: rotate(225deg) translate(-2px, -2px);
+    }
+
+    summary:focus-visible {
+      outline: 2px solid var(--color-gold);
+      outline-offset: -2px;
+    }
+
+    /* ---------- Lignes de plats ---------- */
+    ul.dishes {
+      list-style: none;
+      margin: 0;
+      padding: 0 0.25rem 1.1rem;
+    }
+
+    ul.dishes li+li {
+      margin-top: 1.15rem;
+      padding-top: 1.15rem;
+      border-top: 1px solid rgba(201, 169, 110, 0.12);
+    }
+
+    .line {
+      display: flex;
+      align-items: baseline;
+      gap: 0.5rem;
+      margin: 0;
+    }
+
+    .name {
+      font-family: var(--font-heading);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--color-cream);
+      line-height: 1.25;
+      /* les noms très longs (« Méditerranéenne ») se coupent au lieu de déborder */
+      min-width: 0;
+      overflow-wrap: break-word;
+    }
+
+    .dots {
+      flex: 1 1 auto;
+      min-width: 1rem;
+      border-bottom: 1px dotted rgba(201, 169, 110, 0.4);
+      transform: translateY(-4px);
+    }
+
+    .price {
+      flex: none;
+      font-family: var(--font-heading);
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--color-gold-light);
+      white-space: nowrap;
+    }
+
+    /* Contenances multiples : chaque format avec son prix, jamais de débordement */
+    .variants {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem 1.35rem;
+      margin: 0.45rem 0 0;
+      font-size: 1rem;
+      color: var(--color-muted);
+    }
+
+    .variants b {
+      font-family: var(--font-heading);
+      font-weight: 700;
+      font-size: 1.08rem;
+      color: var(--color-gold-light);
+      margin-left: 0.2rem;
+    }
+
+    .desc {
+      margin: 0.35rem 0 0;
+      /* jamais sous 16px : lecture en lumière tamisée */
+      font-size: 1rem;
+      line-height: 1.5;
+      color: var(--color-muted);
+    }
+
+    /* Mention encadrée reprise de la carte papier */
+    .note-lunch {
+      margin: 2rem 0 0;
+      padding: 0.85rem 1.1rem;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      text-align: center;
+      font-size: 0.95rem;
+      line-height: 1.5;
+      letter-spacing: 0.04em;
+      color: var(--color-gold-light);
+      background: rgba(201, 169, 110, 0.06);
+    }
+
+    /* ---------- Pied de page d'action ---------- */
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.6rem;
+      margin-top: 2.6rem;
+    }
+
+    .actions a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-height: 52px;
+      padding: 0.75rem 1rem;
+      border-radius: 50px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      background: var(--color-gold);
+      color: #14140F;
+      border: 1px solid var(--color-gold);
+    }
+
+    .actions a.ghost {
+      background: transparent;
+      color: var(--color-gold-light);
+    }
+
+    .actions a:hover,
+    .actions a:focus-visible {
+      background: var(--color-gold-light);
+      color: #14140F;
+    }
+
+    .colophon {
+      margin-top: 2.2rem;
+      text-align: center;
+      font-size: 0.78rem;
+      line-height: 1.7;
+      color: #9C948A;
+    }
+
+    .colophon a {
+      color: var(--color-muted);
+    }
+
+    /* Signature Neodastes — logo inline (aucune requête réseau) */
+    .neodastes {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      text-decoration: none;
+      color: var(--color-gold-light);
+      vertical-align: middle;
+    }
+
+    .neodastes strong {
+      font-weight: 700;
+      border-bottom: 1px solid rgba(201, 169, 110, 0.45);
+    }
+
+    .neodastes-mark {
+      width: 17px;
+      height: 17px;
+      flex: none;
+      display: block;
+    }
+
+    .neodastes:hover strong,
+    .neodastes:focus-visible strong {
+      color: var(--color-gold);
+      border-bottom-color: var(--color-gold);
+    }
+
+    .colophon .addr {
+      display: block;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    .back {
+      display: block;
+      margin-top: 0.9rem;
+      color: var(--color-gold);
+    }
+
+    .nowrap {
+      white-space: nowrap;
+    }
+
+    /* ---------- Écrans larges ---------- */
+    @media (min-width: 48rem) {
+      .masthead {
+        padding: 1.75rem 1rem 1.5rem;
+      }
+
+      .wordmark {
+        font-size: 2.4rem;
+      }
+
+      h2 {
+        font-size: 1.9rem;
+      }
+
+      summary h3 {
+        font-size: 1.35rem;
+      }
+
+      .name,
+      .price {
+        font-size: 1.2rem;
+      }
+
+      .desc {
+        font-size: 1.02rem;
+      }
+
+      .actions {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+
+      html {
+        scroll-behavior: auto;
+      }
+
+      .chev {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="masthead">
+    <a class="brand" href="../index.html">
+      <svg class="sunburst" viewBox="0 0 120 48" aria-hidden="true" focusable="false">
+      <g stroke="#C9A96E" stroke-width="1.4" stroke-linecap="round">
+        <path d="M60 40 L60 6" />
+        <path d="M60 40 L48 8" />
+        <path d="M60 40 L72 8" />
+        <path d="M60 40 L37 13" />
+        <path d="M60 40 L83 13" />
+        <path d="M60 40 L27 20" />
+        <path d="M60 40 L93 20" />
+        <path d="M60 40 L19 29" />
+        <path d="M60 40 L101 29" />
+        <path d="M60 40 L13 38" />
+        <path d="M60 40 L107 38" />
+      </g>
+        <path d="M60 33 L67 40 L60 47 L53 40 Z" fill="#00382C" stroke="#C9A96E" stroke-width="1.4" />
+      </svg>
+      <h1 class="wordmark">La Skola<span>Brasserie</span></h1>
+    </a>
+
+    <nav class="sitenav" aria-label="Navigation du site">
+      <a href="../index.html">Accueil</a>
+      <a href="../index.html#lunchs">Lunchs</a>
+      <a href="../index.html#plat-phare">Plat Brasserie</a>
+      <a href="../index.html#events">Événements</a>
+      <a href="../creations.html">Nos Créations</a>
+      <a class="nav-cta" href="../index.html#contact">Réserver</a>
+    </nav>
+  </header>
+
+  <nav class="tabs" aria-label="Choix de la carte">
+    <!-- Retour au site toujours accessible, même après avoir scrollé 172 lignes -->
+    <a class="tab-back" href="../index.html" aria-label="Retour au site"><span aria-hidden="true">←</span></a>
+    <a href="#plats"><span class="t-long">Carte des</span> Plats</a>
+    <a href="#boissons"><span class="t-long">Carte des</span> Boissons</a>
+  </nav>
+
+  <main class="sheet">
+
+    <!-- ==================== CARTE DES PLATS ==================== -->
+    <section id="plats" class="card-head" aria-labelledby="t-plats">
+      <h2 id="t-plats">La Carte</h2>
+      <div class="rule"></div>
+      <p class="intro">Touchez une catégorie pour l'ouvrir.</p>
+    </section>
+
+    <details open>
+      <summary><h3>À se partager / Entrées</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Duo de Croquettes aux crevettes</span><span class="dots"></span><span
+              class="price">13,50€</span></p>
+          <p class="desc">2 pièces. (En version plat : 3 pièces pour 17,50€)</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Croquettes aux fromages</span><span class="dots"></span><span
+              class="price">13,50€</span></p>
+          <p class="desc">2 pièces. (En version plat : 3 pièces, salade et frites pour 16,50€)</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Calamars frits</span><span class="dots"></span><span
+              class="price">6,50€</span></p>
+          <p class="desc">4 pièces, accompagnés de sauce tartare.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Scampis frits</span><span class="dots"></span><span
+              class="price">6,50€</span></p>
+          <p class="desc">4 pièces, accompagnés de sauce tartare.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Samosa aux légumes</span><span class="dots"></span><span
+              class="price">7,50€</span></p>
+          <p class="desc">2 pièces, accompagnés de sauce chili douce.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Caviar d'aubergine</span><span class="dots"></span><span
+              class="price">6,50€</span></p>
+          <p class="desc">Accompagné de crudités et de tranches de pain grillé.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Houmous maison</span><span class="dots"></span><span
+              class="price">6,50€</span></p>
+          <p class="desc">Accompagné de crudités et de tranches de pain grillé.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Tapenade d'olives noires et de chèvre</span><span class="dots"></span><span
+              class="price">6,50€</span></p>
+          <p class="desc">Accompagné de crudités et de tranches de pain grillé.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Guacamole avocat/tomate</span><span class="dots"></span><span
+              class="price">6,50€</span></p>
+          <p class="desc">Accompagné de crudités et de tranches de pain grillé.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Caviar de betterave</span><span class="dots"></span><span
+              class="price">6,50€</span></p>
+          <p class="desc">Accompagné de crudités et de tranches de pain grillé.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Plateau de tous nos dips</span><span class="dots"></span><span
+              class="price">35,00€</span></p>
+          <p class="desc">Idéal à partager (pour 2 personnes).</p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>Salades</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Salade croustillante de chèvre chaud</span><span class="dots"></span><span
+              class="price">16,00€</span></p>
+          <p class="desc">Salade mixte, tomate, pommes, raisins secs, noix croquantes et coulis de miel chaud à la fleur
+            d'oranger.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Salade de Burrata</span><span class="dots"></span><span
+              class="price">17,50€</span></p>
+          <p class="desc">Tomates, roquette, betteraves, avocat, patates douces, grenade, burrata à l'huile de basilic
+            parfumée.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Salade César au Poulet</span><span class="dots"></span><span
+              class="price">16,00€</span></p>
+          <p class="desc">Lanières de poulet, tomates, salade sucrine, œuf, anchois, sauce César, croûtons et parmesan.
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Salade César aux Scampis</span><span class="dots"></span><span
+              class="price">16,50€</span></p>
+          <p class="desc">Salade, tomates, œuf, sauce César, anchois, croûtons et parmesan.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Salade Thaï au Poulet ou Bœuf</span><span class="dots"></span><span
+              class="price">17,00€</span></p>
+          <p class="desc">Salade sucrine, vermicelles de riz, menthe, coriandre, carottes, céleri, grenade, croquants.
+          </p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>Pâtes</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Pâtes fraîches à l'encre de seiche</span><span class="dots"></span><span
+              class="price">13,50€</span></p>
+          <p class="desc">Tomates cerises, basilic, ail, huile d'olive, vin blanc.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Spaghetti Burrata &amp; Tomates</span><span class="dots"></span><span
+              class="price">18,50€</span></p>
+          <p class="desc">Burrata et crème de tomates ou au pesto et à l'huile d'olive au basilic, tomates cerises.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Pâtes aux Scampis</span><span class="dots"></span><span
+              class="price">19,50€</span></p>
+          <p class="desc">Pâtes fraîches à l'encre de seiche. Une saveur marine avec du beurre à l'ail, pesto et persil.
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Pâtes au Saumon</span><span class="dots"></span><span
+              class="price">20,50€</span></p>
+          <p class="desc">Tagliatelles, sauce crémeuse, épinards, aneth, persil frais, parmesan râpé.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Spaghetti Bolognaise</span><span class="dots"></span><span
+              class="price">15,00€</span></p>
+          <p class="desc">Un grand classique cuisiné selon la recette traditionnelle.</p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>Poissons</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Carpaccio de Saumon</span><span class="dots"></span><span
+              class="price">18,50€</span></p>
+          <p class="desc">Avocat, mangue et sauce au kiwi.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Filet de saumon poêlé</span><span class="dots"></span><span
+              class="price">23,50€</span></p>
+          <p class="desc">Sauce au beurre et à la ciboulette, tombés d'épinards et pommes de terre rôties au four.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Encornets farcis à la Méditerranéenne</span><span class="dots"></span><span
+              class="price">20,50€</span></p>
+          <p class="desc">Calamars farcis au riz dans une délicieuse sauce tomate relevée.</p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>Plats</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Tartare de Bœuf à l'Américaine</span><span class="dots"></span><span
+              class="price">16,50€</span></p>
+          <p class="desc">Recette revisitée. Bœuf belge haché au couteau, assaisonné minute, présenté avec cornichons,
+            câpres, œuf de caille, chips de pain noir, frites et salade.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Bœuf Argentin (250g)</span><span class="dots"></span><span
+              class="price">23,50€</span></p>
+          <p class="desc">Sauce poivre vert ou roquefort, servi avec salade et panier de frites.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Carbonnade Laquée et sa purée truffée</span><span class="dots"></span><span
+              class="price">20,50€</span></p>
+          <p class="desc">Joue de bœuf belge braisée lentement à la bière brune, servie avec une purée de pommes de terre
+            à la truffe noire.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Suprême de Coucou de Malines au sirop de Liège</span><span
+              class="dots"></span><span class="price">21,50€</span></p>
+          <p class="desc">Purée de pommes de terre, chicons caramélisés et réduction de jus de volaille au sirop de
+            Liège.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Boulettes "Façon Grand-Mère"</span><span class="dots"></span><span
+              class="price">19,50€</span></p>
+          <p class="desc">Servies avec pâtes fraîches ou frites, nappées de sauce tomate maison.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Chicons &amp; Jambon d'Ardenne</span><span class="dots"></span><span
+              class="price">18,50€</span></p>
+          <p class="desc">Endives braisées délicatement, sauce Mornay au fromage belge (type Chimay) revisitée, plus
+            légère.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Hamburger d'agneau</span><span class="dots"></span><span
+              class="price">22,50€</span></p>
+          <p class="desc">Fromage de chèvre, sauce tzatziki à l'ail, tomates, salade et frites.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Pour les Loulous (Menu enfant)</span><span class="dots"></span><span
+              class="price">12,00€</span></p>
+          <p class="desc">Steak, boulette ou poulet | Purée ou frites | Ketchup | Compote et dessert.</p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>Desserts</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Tiramisu Italien</span><span class="dots"></span><span
+              class="price">9,50€</span></p>
+          <p class="desc">Boudoirs, café, Amaretto.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Cheesecake au citron</span><span class="dots"></span><span
+              class="price">8,00€</span></p>
+          <p class="desc">Cream cheese Philadelphia. Un délicieux cheesecake, moelleux.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Moelleux au chocolat</span><span class="dots"></span><span
+              class="price">9,00€</span></p>
+          <p class="desc">Accompagné de sa boule de glace caramel beurre salé.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Mousse au chocolat noir</span><span class="dots"></span><span
+              class="price">8,50€</span></p>
+          <p class="desc">Servie avec crème fraîche.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Dame Blanche</span><span class="dots"></span><span
+              class="price">8,50€</span></p>
+          <p class="desc">Glace vanille, crème fraîche et chocolat chaud.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Dame Noire</span><span class="dots"></span><span
+              class="price">8,50€</span></p>
+          <p class="desc">Glace chocolat, crème fraîche et chocolat chaud.</p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>Crêpes &amp; Gaufres</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Crêpe Nature au sucre</span><span class="dots"></span><span
+              class="price">5,50€</span></p>
+          <p class="desc">Servie chaude. Uniquement entre 9h-12h et 15h-18h.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Crêpe au chocolat</span><span class="dots"></span><span
+              class="price">5,50€</span></p>
+          <p class="desc">Nappée de chocolat. Uniquement entre 9h-12h et 15h-18h.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Crêpe Mikado</span><span class="dots"></span><span
+              class="price">8,50€</span></p>
+          <p class="desc">Glace à la vanille et sauce au chocolat. Uniquement entre 9h-12h et 15h-18h.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Gaufre au sucre</span><span class="dots"></span><span
+              class="price">5,00€</span></p>
+          <p class="desc">Gaufre de Liège caramélisée.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Gaufre Crème Fraîche</span><span class="dots"></span><span
+              class="price">5,50€</span></p>
+          <p class="desc">Servie avec de la chantilly fraîche.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Gaufre au chocolat</span><span class="dots"></span><span
+              class="price">6,50€</span></p>
+          <p class="desc">Crème fraîche et chocolat chaud.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Gaufre Mikado</span><span class="dots"></span><span
+              class="price">8,50€</span></p>
+          <p class="desc">Glace à la vanille et sauce au chocolat.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Sélection de Glaces / Sorbets</span><span class="dots"></span><span
+              class="price">2,50€ / boule</span></p>
+          <p class="desc">Glaces : Vanille, chocolat, fraises, moka, pistache, caramel. Sorbets : Cassis, mangue, citron
+            vert. (Boule au choix : 2,50€)</p>
+        </li>
+      </ul>
+    </details>
+
+    <!-- ==================== CARTE DES BOISSONS ==================== -->
+    <section id="boissons" class="card-head" aria-labelledby="t-boissons">
+      <h2 id="t-boissons">La Carte des Boissons</h2>
+      <div class="rule"></div>
+      <p class="intro">Touchez une catégorie pour l'ouvrir.</p>
+    </section>
+
+    <details open>
+      <summary><h3>Softs</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Pepsi</span><span class="dots"></span><span class="price">3€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Pepsi zero</span><span class="dots"></span><span class="price">3€</span>
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Val agrumes</span><span class="dots"></span><span class="price">3€</span>
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Val bitter lemon</span><span class="dots"></span><span
+              class="price">3€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Val tonic</span><span class="dots"></span><span class="price">3€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Val lime</span><span class="dots"></span><span class="price">3€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Val thé glacé</span><span class="dots"></span><span
+              class="price">3€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Val orange</span><span class="dots"></span><span class="price">3€</span>
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Lipton ice tea pêche</span><span class="dots"></span><span
+              class="price">3€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Lipton ice tea green</span><span class="dots"></span><span
+              class="price">3€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Ice tea maison</span><span class="dots"></span><span
+              class="price">5€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Thé glacé maison</span><span class="dots"></span><span
+              class="price">5€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Eau pétillante</span></p>
+          <p class="variants">
+            <span>25 cl <b>3€</b></span>
+            <span>50 cl <b>5,50€</b></span>
+            <span>1 L <b>9€</b></span>
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Eau plate</span></p>
+          <p class="variants">
+            <span>25 cl <b>3€</b></span>
+            <span>50 cl <b>5,50€</b></span>
+            <span>1 L <b>9€</b></span>
+          </p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>Apéritifs</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Kir vin blanc</span><span class="dots"></span><span
+              class="price">5€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Kir royal</span><span class="dots"></span><span class="price">7,50€</span>
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Pineau des charentes</span><span class="dots"></span><span
+              class="price">5€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Campari / Batida Coco</span><span class="dots"></span><span
+              class="price">6€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Aperol Spritz</span><span class="dots"></span><span
+              class="price">9€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Rubi Spritz</span><span class="dots"></span><span class="price">9€</span>
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Amalfi Spritz</span><span class="dots"></span><span
+              class="price">9€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Hugo Spritz</span><span class="dots"></span><span class="price">9€</span>
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Porto rouge</span><span class="dots"></span><span class="price">5€</span>
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Porto blanc</span><span class="dots"></span><span class="price">5€</span>
+          </p>
+        </li>
+        <li>
+          <!-- À VÉRIFIER : Martini blanc / rouge relevés à 9€ (colonne de prix serrée
+               sur la photo, valeur inhabituelle à côté des Porto à 5€). -->
+          <p class="line"><span class="name">Martini blanc</span><span class="dots"></span><span
+              class="price">9€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Martini rouge</span><span class="dots"></span><span
+              class="price">9€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Gin Panda</span><span class="dots"></span><span class="price">8€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Gin Bombay</span><span class="dots"></span><span class="price">6€</span>
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Gin Tanquiray</span><span class="dots"></span><span
+              class="price">8€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Picon vin blanc</span><span class="dots"></span><span
+              class="price">5€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Coupe de cava</span><span class="dots"></span><span
+              class="price">6€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Bouteille de cava</span><span class="dots"></span><span
+              class="price">28€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Supplément soda/jus</span><span class="dots"></span><span
+              class="price">1,50€</span></p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>Cocktails</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Moscow Mule</span><span class="dots"></span><span
+              class="price">10€</span></p>
+          <p class="desc">Vodka, ginger beer, citron vert.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Cuban Mule</span><span class="dots"></span><span class="price">10€</span>
+          </p>
+          <p class="desc">Rhum blanc, ginger beer, citron vert.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">London Mule</span><span class="dots"></span><span class="price">10€</span>
+          </p>
+          <p class="desc">Gin, ginger beer, citron vert.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Long Island</span><span class="dots"></span><span class="price">10€</span>
+          </p>
+          <p class="desc">Vodka, triple sec, Rhum, Gin, Téquila, citron vert et top pepsi.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Negroni</span><span class="dots"></span><span class="price">10€</span></p>
+          <p class="desc">Gin, Martini rouge, Campari.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Mojito classique</span><span class="dots"></span><span
+              class="price">8,50€</span></p>
+          <p class="desc">Rhum blanc, sucre de canne, citron vert et feuille de menthe fraîche.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Mojito fruit (Fraise, mangue ou framboise)</span><span
+              class="dots"></span><span class="price">9€</span></p>
+          <p class="desc">Rhum blanc, coulis de fraise, citron vert et feuille de menthe fraîche.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Cuba Libre</span><span class="dots"></span><span class="price">9€</span>
+          </p>
+          <p class="desc">Rhum brun, pepsi et citron vert.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Pina Colada</span><span class="dots"></span><span class="price">9€</span>
+          </p>
+          <p class="desc">Rhum blanc, jus d'ananas et Batida de coco.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Cosmopolitan</span><span class="dots"></span><span class="price">9€</span>
+          </p>
+          <p class="desc">Vodka, triple sec, jus de cranberry, citron vert.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Expresso Martini / Expresso Bailey's Martini</span><span
+              class="dots"></span><span class="price">10€</span></p>
+          <p class="desc">Vodka, Kahlua, café et sucre de canne / Bailey's, Vodka, café.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Pornstar martini</span><span class="dots"></span><span
+              class="price">10€</span></p>
+          <p class="desc">Vodka, purée de passion, sirop de vanille et citron vert.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Swang Song</span><span class="dots"></span><span class="price">8€</span>
+          </p>
+          <p class="desc">Gin, grenadine, coulis exotique.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">La skola</span><span class="dots"></span><span class="price">9€</span></p>
+          <p class="desc">Rhum blanc, jus exotique, citron vert, grenadine.</p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>Mocktails</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Pink Lagoon</span><span class="dots"></span><span class="price">8€</span>
+          </p>
+          <p class="desc">Ananas, cranberries, citron vert, pêche.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Virgin Mojito</span><span class="dots"></span><span
+              class="price">8€</span></p>
+          <p class="desc">Citronnade, menthe, citron vert et sucre de canne.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Blueberry Limonada</span><span class="dots"></span><span
+              class="price">7€</span></p>
+          <p class="desc">Citronnade, jus de cranberry, cassis, citron vert, sucre de canne.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Bora Bora</span><span class="dots"></span><span class="price">7€</span></p>
+          <p class="desc">Jus d'ananas, coulis de fraise, grenadine et citron vert.</p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>Alcools et digestifs</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Vodka</span><span class="dots"></span><span class="price">6€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Jack Daniel's</span><span class="dots"></span><span
+              class="price">7,50€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">JB</span><span class="dots"></span><span class="price">7,50€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Cognac</span><span class="dots"></span><span class="price">11€</span></p>
+        </li>
+        <li>
+          <!-- À VÉRIFIER : Amaretto relevé à 11€ (même glyphe que le Cognac au-dessus,
+               inhabituel à côté du Sambuca / Cointreau à 7€). -->
+          <p class="line"><span class="name">Amaretto</span><span class="dots"></span><span class="price">11€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Sambuca</span><span class="dots"></span><span class="price">7€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Cointreau</span><span class="dots"></span><span class="price">7€</span>
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Limoncello</span><span class="dots"></span><span class="price">7€</span>
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Tequila</span><span class="dots"></span><span class="price">7€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Poire William</span><span class="dots"></span><span
+              class="price">8€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Gran chaco Argentina (rhum)</span><span class="dots"></span><span
+              class="price">8€</span></p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>Vins de la maison</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Vin rouge / blanc / rosé</span></p>
+          <p class="variants">
+            <span>Verre <b>4€</b></span>
+            <span>1/4 <b>8€</b></span>
+            <span>1/2 <b>15€</b></span>
+          </p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>Vins blancs</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Côtes du Rhône Bio</span><span class="dots"></span><span
+              class="price">30€</span></p>
+          <!-- À VÉRIFIER : domaine peu lisible sur la photo. -->
+          <p class="desc">Château Bouchois « Cuvée Expression », costières de Nîmes / Royer.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Vin de pays</span><span class="dots"></span><span
+              class="price">33€</span></p>
+          <p class="desc">Or Chardonnay-Viognier « Père et Fils » / Miquel.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Chili</span><span class="dots"></span><span class="price">35€</span></p>
+          <p class="desc">Korta Brune Viognier - Riesling - Sauvignon.</p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>Vins rosés</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Côtes de Provence</span><span class="dots"></span><span
+              class="price">35€</span></p>
+          <!-- À VÉRIFIER : nom du domaine masqué par une tache sur la photo. -->
+          <p class="desc">Chamarelle Renée.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Vin de pays Bio</span><span class="dots"></span><span
+              class="price">30€</span></p>
+          <p class="desc">Gris de Grisailles, sables du Golfe du Lion « Domaine de la Fouarre » / Camargue.</p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>Vins rouges</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Loire</span><span class="dots"></span><span class="price">35€</span></p>
+          <p class="desc">Saint-Nicolas-de-Bourgueil « Domaine Olivier ».</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Côtes du Rhône</span><span class="dots"></span><span
+              class="price">35€</span></p>
+          <p class="desc">La Romaine - Vaison-la-Romaine.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Blaye côtes de Bordeaux BIO</span><span class="dots"></span><span
+              class="price">38€</span></p>
+          <!-- À VÉRIFIER : second nom peu lisible (« Boisstat » ?). -->
+          <p class="desc">Château le Thil / Boisstat.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Chili</span><span class="dots"></span><span class="price">31€</span></p>
+          <p class="desc">Santa Ema « Carmenere Cachapoal Valley ».</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Graves</span><span class="dots"></span><span class="price">45€</span></p>
+          <p class="desc">Château Camus.</p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>Bières au fût</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <!-- À VÉRIFIER : marque lue « Maes » (pli du papier sur la photo). -->
+          <p class="line"><span class="name">Maes / panaché / Tango</span></p>
+          <p class="variants">
+            <span>25 cl <b>3€</b></span>
+            <span>33 cl <b>3,20€</b></span>
+            <span>50 cl <b>4,70€</b></span>
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Super 8 Pils (5,2%)</span></p>
+          <p class="variants">
+            <span>25 cl <b>3€</b></span>
+            <span>33 cl <b>3,50€</b></span>
+            <span>50 cl <b>5€</b></span>
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Super 8 Brune IPA (5,1%)</span></p>
+          <p class="variants">
+            <span>25 cl <b>3€</b></span>
+            <span>33 cl <b>3,50€</b></span>
+            <span>50 cl <b>5€</b></span>
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Super 8 Blanche (5,1%)</span></p>
+          <p class="variants">
+            <span>25 cl <b>3€</b></span>
+            <span>33 cl <b>3,50€</b></span>
+            <span>50 cl <b>5€</b></span>
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Super 8 Rouge (7,5%)</span></p>
+          <p class="variants">
+            <span>25 cl <b>3€</b></span>
+            <span>33 cl <b>3,50€</b></span>
+            <span>50 cl <b>5€</b></span>
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Omegang</span></p>
+          <p class="variants">
+            <span>25 cl <b>3,50€</b></span>
+            <span>33 cl <b>4€</b></span>
+            <span>50 cl <b>5,50€</b></span>
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Picon bière</span></p>
+          <p class="variants">
+            <span>33 cl <b>5€</b></span>
+            <span>50 cl <b>6,50€</b></span>
+          </p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>Bières bouteilles</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Trappe Triple (8%)</span><span class="dots"></span><span
+              class="price">5€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Orval (6,2%)</span><span class="dots"></span><span class="price">6€</span>
+          </p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Rochefort 8 (9,2%)</span><span class="dots"></span><span
+              class="price">5€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Rochefort 10 (11,3%)</span><span class="dots"></span><span
+              class="price">5€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Westmalle Triple (9%)</span><span class="dots"></span><span
+              class="price">5,50€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Chimay Bleu (9%)</span><span class="dots"></span><span
+              class="price">5€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Chimay Blanc (8%)</span><span class="dots"></span><span
+              class="price">5€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Mystic (3,5%)</span><span class="dots"></span><span
+              class="price">4€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Mystic Pêche (3,5%)</span><span class="dots"></span><span
+              class="price">4€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Tongerlo Triple (9%)</span><span class="dots"></span><span
+              class="price">4,50€</span></p>
+        </li>
+        <li>
+          <!-- À VÉRIFIER : deux lignes « Tongerlo Brune (6,7%) » identiques se suivent
+               sur la carte papier. Doublon d'impression, ou l'une est-elle une Blonde ? -->
+          <p class="line"><span class="name">Tongerlo Brune (6,7%)</span><span class="dots"></span><span
+              class="price">4,50€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Tongerlo Brune (6,7%)</span><span class="dots"></span><span
+              class="price">4,50€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Super 8 Flandrien (6,4%)</span><span class="dots"></span><span
+              class="price">4,50€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Duvel (8,3%)</span><span class="dots"></span><span
+              class="price">5€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Charles Quint (8,5%)</span><span class="dots"></span><span
+              class="price">5€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Chouffe Blonde (8%)</span><span class="dots"></span><span
+              class="price">5€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Waterloo Triple (8%)</span><span class="dots"></span><span
+              class="price">5,50€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Bush Beer (12%)</span><span class="dots"></span><span
+              class="price">5,50€</span></p>
+        </li>
+        <li>
+          <!-- À VÉRIFIER : « Pêche Melbush (2 bouteille) » — libellé et quantité tels
+               que lus sur la carte papier. -->
+          <p class="line"><span class="name">Pêche Melbush (2 bouteille)</span><span class="dots"></span><span
+              class="price">9€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Somersby Pomme 33cl (4,5%)</span><span class="dots"></span><span
+              class="price">5€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Somersby Blackberry 33cl (4,5%)</span><span class="dots"></span><span
+              class="price">5€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Super 8 Pils 0%</span><span class="dots"></span><span
+              class="price">4€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Super 8 Rouge 0%</span><span class="dots"></span><span
+              class="price">4€</span></p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>Salon de thés</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Thé menthe fraîche</span><span class="dots"></span><span
+              class="price">5€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Blue mountain</span><span class="dots"></span><span
+              class="price">4,50€</span></p>
+          <p class="desc">Thé noir, bleuets, rhubarbe, fraise.</p>
+        </li>
+        <li>
+          <!-- À VÉRIFIER : description peu lisible (« pamplemousse rose » ?). -->
+          <p class="line"><span class="name">Rose</span><span class="dots"></span><span class="price">4,50€</span></p>
+          <p class="desc">Thé noir, bleuets, pamplemousse rose et pétale de rose.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Reine des forêts</span><span class="dots"></span><span
+              class="price">4,50€</span></p>
+          <p class="desc">Herbes de Tulsi, pommes, rooibos vert, gingembre, poivre rose, cannelle et orange.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Au bord du lac</span><span class="dots"></span><span
+              class="price">4,50€</span></p>
+          <p class="desc">Pomme, hibiscus, citronnelle, orange, feuilles de mûres, rooibos, verveine, tilleul, anis,
+            cannelle, amandes, morceaux de vanille, clous de girofle.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Sencha yamato</span><span class="dots"></span><span
+              class="price">4,50€</span></p>
+          <p class="desc">Thé vert Sencha, notes iodées et végétales douces avec une belle longueur en bouche.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Les jardins maronniers</span><span class="dots"></span><span
+              class="price">4,50€</span></p>
+          <p class="desc">Mélange de Oolong et thé noir à la châtaigne, aux agrumes, marrons et figues.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Tibetane garden</span><span class="dots"></span><span
+              class="price">4,50€</span></p>
+          <p class="desc">Thé vert aux baies de goji et açaï.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Tisane royale</span><span class="dots"></span><span
+              class="price">4,50€</span></p>
+          <p class="desc">Feuilles de bambou, morceaux de pommes, raisins secs, morceaux de papaye, ananas et pelures de
+            citron.</p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>Boissons chaudes</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Café</span><span class="dots"></span><span class="price">3€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Déca</span><span class="dots"></span><span class="price">3€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Expresso</span><span class="dots"></span><span class="price">3€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Capuccino</span><span class="dots"></span><span class="price">4€</span></p>
+          <p class="desc">Classique ou chantilly.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Café frappé</span><span class="dots"></span><span
+              class="price">4,50€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Chocolat chaud</span><span class="dots"></span><span
+              class="price">4,50€</span></p>
+          <p class="desc">Chocolat blanc, lait ou noir.</p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Irish coffee</span><span class="dots"></span><span
+              class="price">10€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Bailey's coffee</span><span class="dots"></span><span
+              class="price">10€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Italian Coffee</span><span class="dots"></span><span
+              class="price">10€</span></p>
+        </li>
+      </ul>
+    </details>
+
+    <details>
+      <summary><h3>À grignoter</h3><span class="chev" aria-hidden="true"></span></summary>
+      <ul class="dishes">
+        <li>
+          <p class="line"><span class="name">Chips sel/paprika</span><span class="dots"></span><span
+              class="price">1,50€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Portion Gouda</span><span class="dots"></span><span
+              class="price">6€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Portion saucisson</span><span class="dots"></span><span
+              class="price">7€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Portion de frites</span><span class="dots"></span><span
+              class="price">2,50€</span></p>
+        </li>
+        <li>
+          <p class="line"><span class="name">Portion mixte</span><span class="dots"></span><span
+              class="price">8,50€</span></p>
+        </li>
+      </ul>
+    </details>
+
+    <p class="note-lunch">Nos lunchs sont disponibles du lundi au vendredi de 12h à 16h.</p>
+
+    <!-- ==================== ACTIONS ==================== -->
+    <div class="actions">
+      <a href="tel:+3210227868">Appeler</a>
+      <a class="ghost"
+        href="https://www.google.com/maps/dir/?api=1&amp;destination=Grand+Place+39%2C+1348+Louvain-la-Neuve%2C+Belgique"
+        target="_blank" rel="noopener">Itinéraire</a>
+      <!-- Avis Google.
+           Ce lien ouvre la fiche Google Maps de La Skola (onglet Avis visible d'emblée).
+           POUR OUVRIR DIRECTEMENT LE FORMULAIRE D'AVIS : remplacer le href par le lien
+           court de la fiche d'établissement — https://g.page/r/XXXXXXXX/review — que la
+           cliente récupère dans son profil Google Business (« Demander des avis »).
+           Variante équivalente si on dispose du Place ID :
+           https://search.google.com/local/writereview?placeid=ChIJ... -->
+      <a class="ghost"
+        href="https://www.google.com/maps/search/?api=1&amp;query=La+Skola+Grand+Place+39+1348+Louvain-la-Neuve"
+        target="_blank" rel="noopener">Laisser un avis</a>
+    </div>
+
+    <p class="colophon">
+      <span class="addr">La Skola — Grand Place 39, 1348 Louvain-la-Neuve — <span class="nowrap">010 22 78 68</span></span>
+      Site réalisé par <a class="neodastes" href="https://neodastes.com" target="_blank"
+        rel="noopener"><strong>Neodastes</strong><svg class="neodastes-mark" viewBox="0 0 39.227337 39.415455"
+          role="img" aria-label="Logo Neodastes">
+          <path fill="#C3A365"
+            d="m 105.87293,175.83893 c -0.068,-0.1819 -0.1536,-5.15276 -0.19013,-11.04636 l -0.0664,-10.71562 h -1.32292 -1.32291 l -0.0691,10.78177 -0.0691,10.78177 -0.59235,-0.003 c -0.95616,-0.005 -4.525537,-1.68233 -6.331432,-2.97491 -9.621046,-6.88631 -11.473243,-19.44395 -4.215069,-28.5776 6.592332,-8.29575 18.662541,-9.7253 27.251591,-3.22757 3.25311,2.46102 5.95467,6.54825 7.07656,10.70623 0.63051,2.33682 0.63154,7.18164 0.002,9.525 -1.06742,3.97347 -3.84378,8.23686 -6.98711,10.72945 -1.66116,1.31727 -5.78057,3.46844 -7.1333,3.72503 l -0.8569,0.16255 -0.0691,-10.81425 -0.0691,-10.81424 h -1.19063 -1.19062 l -0.13965,10.98021 c -0.0768,6.03911 -0.16611,11.00997 -0.19844,11.04635 -0.20997,0.23625 -2.21408,0.007 -2.31578,-0.26458 z M 100.457,163.07958 v -9.12133 l -0.762229,-0.39417 c -1.824029,-0.94324 -2.764356,-2.96742 -2.624108,-5.64874 l 0.07905,-1.51131 9.473487,-0.0695 9.47349,-0.0695 -0.0808,1.26013 -0.0808,1.26013 -7.9375,0.13229 c -7.9284,0.13214 -7.9376,0.13296 -8.020259,0.71396 -0.0455,0.31991 0.048,0.82593 0.207749,1.12448 0.28047,0.52406 0.50842,0.54281 6.5988,0.54281 5.11998,0 6.3669,0.0706 6.6194,0.37487 0.22806,0.27479 0.29934,3.03336 0.26699,10.33286 -0.0243,5.47689 0.0209,10.02298 0.1003,10.10241 0.3455,0.3455 3.10074,-1.52427 4.93299,-3.34764 3.45862,-3.44186 4.99905,-6.83599 5.22357,-11.50937 0.15627,-3.25283 -0.32321,-5.74876 -1.61675,-8.41604 -2.18595,-4.50741 -6.54437,-7.98492 -11.53466,-9.2033 -1.85888,-0.45385 -5.79427,-0.45693 -7.67292,-0.006 -5.801731,1.39255 -10.88194,6.22052 -12.699654,12.0691 -0.680962,2.19102 -0.819343,6.31574 -0.288489,8.59896 0.916716,3.94281 3.971278,8.21706 7.641493,10.69274 2.92141,1.9706 2.70081,2.6165 2.70081,-7.90782 z"
+            transform="translate(-87.267851,-136.78671)" />
+        </svg></a>
+      <a class="back" href="../index.html">← Retour au site</a>
+    </p>
+
+  </main>
+
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Restaurant","name":"La Skola","url":"https://laskola.be/","telephone":"+3210227868","servesCuisine":"Brasserie","priceRange":"€€","address":{"@type":"PostalAddress","streetAddress":"Grand Place 39","postalCode":"1348","addressLocality":"Louvain-la-Neuve","addressCountry":"BE"},"hasMenu":{"@type":"Menu","@id":"https://laskola.be/carte","name":"La Carte","inLanguage":"fr","hasMenuSection":[{"@type":"MenuSection","name":"À se partager / Entrées","hasMenuItem":[{"@type":"MenuItem","name":"Duo de Croquettes aux crevettes","description":"2 pièces. (En version plat : 3 pièces pour 17,50€)","offers":{"@type":"Offer","price":"13.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Croquettes aux fromages","description":"2 pièces. (En version plat : 3 pièces, salade et frites pour 16,50€)","offers":{"@type":"Offer","price":"13.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Calamars frits","description":"4 pièces, accompagnés de sauce tartare.","offers":{"@type":"Offer","price":"6.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Scampis frits","description":"4 pièces, accompagnés de sauce tartare.","offers":{"@type":"Offer","price":"6.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Samosa aux légumes","description":"2 pièces, accompagnés de sauce chili douce.","offers":{"@type":"Offer","price":"7.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Caviar d'aubergine","description":"Accompagné de crudités et de tranches de pain grillé.","offers":{"@type":"Offer","price":"6.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Houmous maison","description":"Accompagné de crudités et de tranches de pain grillé.","offers":{"@type":"Offer","price":"6.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tapenade d'olives noires et de chèvre","description":"Accompagné de crudités et de tranches de pain grillé.","offers":{"@type":"Offer","price":"6.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Guacamole avocat/tomate","description":"Accompagné de crudités et de tranches de pain grillé.","offers":{"@type":"Offer","price":"6.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Caviar de betterave","description":"Accompagné de crudités et de tranches de pain grillé.","offers":{"@type":"Offer","price":"6.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Plateau de tous nos dips","description":"Idéal à partager (pour 2 personnes).","offers":{"@type":"Offer","price":"35.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Salades","hasMenuItem":[{"@type":"MenuItem","name":"Salade croustillante de chèvre chaud","description":"Salade mixte, tomate, pommes, raisins secs, noix croquantes et coulis de miel chaud à la fleur d'oranger.","offers":{"@type":"Offer","price":"16.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Salade de Burrata","description":"Tomates, roquette, betteraves, avocat, patates douces, grenade, burrata à l'huile de basilic parfumée.","offers":{"@type":"Offer","price":"17.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Salade César au Poulet","description":"Lanières de poulet, tomates, salade sucrine, œuf, anchois, sauce César, croûtons et parmesan.","offers":{"@type":"Offer","price":"16.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Salade César aux Scampis","description":"Salade, tomates, œuf, sauce César, anchois, croûtons et parmesan.","offers":{"@type":"Offer","price":"16.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Salade Thaï au Poulet ou Bœuf","description":"Salade sucrine, vermicelles de riz, menthe, coriandre, carottes, céleri, grenade, croquants.","offers":{"@type":"Offer","price":"17.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Pâtes","hasMenuItem":[{"@type":"MenuItem","name":"Pâtes fraîches à l'encre de seiche","description":"Tomates cerises, basilic, ail, huile d'olive, vin blanc.","offers":{"@type":"Offer","price":"13.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Spaghetti Burrata & Tomates","description":"Burrata et crème de tomates ou au pesto et à l'huile d'olive au basilic, tomates cerises.","offers":{"@type":"Offer","price":"18.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Pâtes aux Scampis","description":"Pâtes fraîches à l'encre de seiche. Une saveur marine avec du beurre à l'ail, pesto et persil.","offers":{"@type":"Offer","price":"19.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Pâtes au Saumon","description":"Tagliatelles, sauce crémeuse, épinards, aneth, persil frais, parmesan râpé.","offers":{"@type":"Offer","price":"20.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Spaghetti Bolognaise","description":"Un grand classique cuisiné selon la recette traditionnelle.","offers":{"@type":"Offer","price":"15.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Poissons","hasMenuItem":[{"@type":"MenuItem","name":"Carpaccio de Saumon","description":"Avocat, mangue et sauce au kiwi.","offers":{"@type":"Offer","price":"18.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Filet de saumon poêlé","description":"Sauce au beurre et à la ciboulette, tombés d'épinards et pommes de terre rôties au four.","offers":{"@type":"Offer","price":"23.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Encornets farcis à la Méditerranéenne","description":"Calamars farcis au riz dans une délicieuse sauce tomate relevée.","offers":{"@type":"Offer","price":"20.50","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Plats","hasMenuItem":[{"@type":"MenuItem","name":"Tartare de Bœuf à l'Américaine","description":"Recette revisitée. Bœuf belge haché au couteau, assaisonné minute, présenté avec cornichons, câpres, œuf de caille, chips de pain noir, frites et salade.","offers":{"@type":"Offer","price":"16.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Bœuf Argentin (250g)","description":"Sauce poivre vert ou roquefort, servi avec salade et panier de frites.","offers":{"@type":"Offer","price":"23.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Carbonnade Laquée et sa purée truffée","description":"Joue de bœuf belge braisée lentement à la bière brune, servie avec une purée de pommes de terre à la truffe noire.","offers":{"@type":"Offer","price":"20.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Suprême de Coucou de Malines au sirop de Liège","description":"Purée de pommes de terre, chicons caramélisés et réduction de jus de volaille au sirop de Liège.","offers":{"@type":"Offer","price":"21.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Boulettes \"Façon Grand-Mère\"","description":"Servies avec pâtes fraîches ou frites, nappées de sauce tomate maison.","offers":{"@type":"Offer","price":"19.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chicons & Jambon d'Ardenne","description":"Endives braisées délicatement, sauce Mornay au fromage belge (type Chimay) revisitée, plus légère.","offers":{"@type":"Offer","price":"18.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Hamburger d'agneau","description":"Fromage de chèvre, sauce tzatziki à l'ail, tomates, salade et frites.","offers":{"@type":"Offer","price":"22.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Pour les Loulous (Menu enfant)","description":"Steak, boulette ou poulet | Purée ou frites | Ketchup | Compote et dessert.","offers":{"@type":"Offer","price":"12.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Desserts","hasMenuItem":[{"@type":"MenuItem","name":"Tiramisu Italien","description":"Boudoirs, café, Amaretto.","offers":{"@type":"Offer","price":"9.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Cheesecake au citron","description":"Cream cheese Philadelphia. Un délicieux cheesecake, moelleux.","offers":{"@type":"Offer","price":"8.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Moelleux au chocolat","description":"Accompagné de sa boule de glace caramel beurre salé.","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Mousse au chocolat noir","description":"Servie avec crème fraîche.","offers":{"@type":"Offer","price":"8.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Dame Blanche","description":"Glace vanille, crème fraîche et chocolat chaud.","offers":{"@type":"Offer","price":"8.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Dame Noire","description":"Glace chocolat, crème fraîche et chocolat chaud.","offers":{"@type":"Offer","price":"8.50","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Crêpes & Gaufres","hasMenuItem":[{"@type":"MenuItem","name":"Crêpe Nature au sucre","description":"Servie chaude. Uniquement entre 9h-12h et 15h-18h.","offers":{"@type":"Offer","price":"5.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Crêpe au chocolat","description":"Nappée de chocolat. Uniquement entre 9h-12h et 15h-18h.","offers":{"@type":"Offer","price":"5.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Crêpe Mikado","description":"Glace à la vanille et sauce au chocolat. Uniquement entre 9h-12h et 15h-18h.","offers":{"@type":"Offer","price":"8.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gaufre au sucre","description":"Gaufre de Liège caramélisée.","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gaufre Crème Fraîche","description":"Servie avec de la chantilly fraîche.","offers":{"@type":"Offer","price":"5.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gaufre au chocolat","description":"Crème fraîche et chocolat chaud.","offers":{"@type":"Offer","price":"6.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gaufre Mikado","description":"Glace à la vanille et sauce au chocolat.","offers":{"@type":"Offer","price":"8.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Sélection de Glaces / Sorbets","description":"Glaces : Vanille, chocolat, fraises, moka, pistache, caramel. Sorbets : Cassis, mangue, citron vert. (Boule au choix : 2,50€)","offers":{"@type":"Offer","price":"2.50","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Softs","hasMenuItem":[{"@type":"MenuItem","name":"Pepsi","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Pepsi zero","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Val agrumes","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Val bitter lemon","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Val tonic","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Val lime","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Val thé glacé","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Val orange","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Lipton ice tea pêche","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Lipton ice tea green","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Ice tea maison","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Thé glacé maison","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Eau pétillante","description":"25 cl 3€ · 50 cl 5,50€ · 1 L 9€","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Eau plate","description":"25 cl 3€ · 50 cl 5,50€ · 1 L 9€","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Apéritifs","hasMenuItem":[{"@type":"MenuItem","name":"Kir vin blanc","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Kir royal","offers":{"@type":"Offer","price":"7.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Pineau des charentes","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Campari / Batida Coco","offers":{"@type":"Offer","price":"6.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Aperol Spritz","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Rubi Spritz","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Amalfi Spritz","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Hugo Spritz","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Porto rouge","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Porto blanc","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Martini blanc","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Martini rouge","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gin Panda","offers":{"@type":"Offer","price":"8.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gin Bombay","offers":{"@type":"Offer","price":"6.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gin Tanquiray","offers":{"@type":"Offer","price":"8.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Picon vin blanc","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Coupe de cava","offers":{"@type":"Offer","price":"6.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Bouteille de cava","offers":{"@type":"Offer","price":"28.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Supplément soda/jus","offers":{"@type":"Offer","price":"1.50","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Cocktails","hasMenuItem":[{"@type":"MenuItem","name":"Moscow Mule","description":"Vodka, ginger beer, citron vert.","offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Cuban Mule","description":"Rhum blanc, ginger beer, citron vert.","offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"London Mule","description":"Gin, ginger beer, citron vert.","offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Long Island","description":"Vodka, triple sec, Rhum, Gin, Téquila, citron vert et top pepsi.","offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Negroni","description":"Gin, Martini rouge, Campari.","offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Mojito classique","description":"Rhum blanc, sucre de canne, citron vert et feuille de menthe fraîche.","offers":{"@type":"Offer","price":"8.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Mojito fruit (Fraise, mangue ou framboise)","description":"Rhum blanc, coulis de fraise, citron vert et feuille de menthe fraîche.","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Cuba Libre","description":"Rhum brun, pepsi et citron vert.","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Pina Colada","description":"Rhum blanc, jus d'ananas et Batida de coco.","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Cosmopolitan","description":"Vodka, triple sec, jus de cranberry, citron vert.","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Expresso Martini / Expresso Bailey's Martini","description":"Vodka, Kahlua, café et sucre de canne / Bailey's, Vodka, café.","offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Pornstar martini","description":"Vodka, purée de passion, sirop de vanille et citron vert.","offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Swang Song","description":"Gin, grenadine, coulis exotique.","offers":{"@type":"Offer","price":"8.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"La skola","description":"Rhum blanc, jus exotique, citron vert, grenadine.","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Mocktails","hasMenuItem":[{"@type":"MenuItem","name":"Pink Lagoon","description":"Ananas, cranberries, citron vert, pêche.","offers":{"@type":"Offer","price":"8.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Virgin Mojito","description":"Citronnade, menthe, citron vert et sucre de canne.","offers":{"@type":"Offer","price":"8.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Blueberry Limonada","description":"Citronnade, jus de cranberry, cassis, citron vert, sucre de canne.","offers":{"@type":"Offer","price":"7.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Bora Bora","description":"Jus d'ananas, coulis de fraise, grenadine et citron vert.","offers":{"@type":"Offer","price":"7.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Alcools et digestifs","hasMenuItem":[{"@type":"MenuItem","name":"Vodka","offers":{"@type":"Offer","price":"6.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Jack Daniel's","offers":{"@type":"Offer","price":"7.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"JB","offers":{"@type":"Offer","price":"7.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Cognac","offers":{"@type":"Offer","price":"11.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Amaretto","offers":{"@type":"Offer","price":"11.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Sambuca","offers":{"@type":"Offer","price":"7.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Cointreau","offers":{"@type":"Offer","price":"7.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Limoncello","offers":{"@type":"Offer","price":"7.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tequila","offers":{"@type":"Offer","price":"7.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Poire William","offers":{"@type":"Offer","price":"8.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Gran chaco Argentina (rhum)","offers":{"@type":"Offer","price":"8.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Vins de la maison","hasMenuItem":[{"@type":"MenuItem","name":"Vin rouge / blanc / rosé","description":"Verre 4€ · 1/4 8€ · 1/2 15€","offers":{"@type":"Offer","price":"4.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Vins blancs","hasMenuItem":[{"@type":"MenuItem","name":"Côtes du Rhône Bio","description":"Château Bouchois « Cuvée Expression », costières de Nîmes / Royer.","offers":{"@type":"Offer","price":"30.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Vin de pays","description":"Or Chardonnay-Viognier « Père et Fils » / Miquel.","offers":{"@type":"Offer","price":"33.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chili","description":"Korta Brune Viognier - Riesling - Sauvignon.","offers":{"@type":"Offer","price":"35.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Vins rosés","hasMenuItem":[{"@type":"MenuItem","name":"Côtes de Provence","description":"Chamarelle Renée.","offers":{"@type":"Offer","price":"35.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Vin de pays Bio","description":"Gris de Grisailles, sables du Golfe du Lion « Domaine de la Fouarre » / Camargue.","offers":{"@type":"Offer","price":"30.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Vins rouges","hasMenuItem":[{"@type":"MenuItem","name":"Loire","description":"Saint-Nicolas-de-Bourgueil « Domaine Olivier ».","offers":{"@type":"Offer","price":"35.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Côtes du Rhône","description":"La Romaine - Vaison-la-Romaine.","offers":{"@type":"Offer","price":"35.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Blaye côtes de Bordeaux BIO","description":"Château le Thil / Boisstat.","offers":{"@type":"Offer","price":"38.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chili","description":"Santa Ema « Carmenere Cachapoal Valley ».","offers":{"@type":"Offer","price":"31.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Graves","description":"Château Camus.","offers":{"@type":"Offer","price":"45.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Bières au fût","hasMenuItem":[{"@type":"MenuItem","name":"Maes / panaché / Tango","description":"25 cl 3€ · 33 cl 3,20€ · 50 cl 4,70€","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Super 8 Pils (5,2%)","description":"25 cl 3€ · 33 cl 3,50€ · 50 cl 5€","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Super 8 Brune IPA (5,1%)","description":"25 cl 3€ · 33 cl 3,50€ · 50 cl 5€","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Super 8 Blanche (5,1%)","description":"25 cl 3€ · 33 cl 3,50€ · 50 cl 5€","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Super 8 Rouge (7,5%)","description":"25 cl 3€ · 33 cl 3,50€ · 50 cl 5€","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Omegang","description":"25 cl 3,50€ · 33 cl 4€ · 50 cl 5,50€","offers":{"@type":"Offer","price":"3.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Picon bière","description":"33 cl 5€ · 50 cl 6,50€","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Bières bouteilles","hasMenuItem":[{"@type":"MenuItem","name":"Trappe Triple (8%)","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Orval (6,2%)","offers":{"@type":"Offer","price":"6.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Rochefort 8 (9,2%)","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Rochefort 10 (11,3%)","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Westmalle Triple (9%)","offers":{"@type":"Offer","price":"5.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chimay Bleu (9%)","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chimay Blanc (8%)","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Mystic (3,5%)","offers":{"@type":"Offer","price":"4.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Mystic Pêche (3,5%)","offers":{"@type":"Offer","price":"4.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tongerlo Triple (9%)","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tongerlo Brune (6,7%)","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tongerlo Brune (6,7%)","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Super 8 Flandrien (6,4%)","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Duvel (8,3%)","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Charles Quint (8,5%)","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chouffe Blonde (8%)","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Waterloo Triple (8%)","offers":{"@type":"Offer","price":"5.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Bush Beer (12%)","offers":{"@type":"Offer","price":"5.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Pêche Melbush (2 bouteille)","offers":{"@type":"Offer","price":"9.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Somersby Pomme 33cl (4,5%)","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Somersby Blackberry 33cl (4,5%)","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Super 8 Pils 0%","offers":{"@type":"Offer","price":"4.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Super 8 Rouge 0%","offers":{"@type":"Offer","price":"4.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Salon de thés","hasMenuItem":[{"@type":"MenuItem","name":"Thé menthe fraîche","offers":{"@type":"Offer","price":"5.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Blue mountain","description":"Thé noir, bleuets, rhubarbe, fraise.","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Rose","description":"Thé noir, bleuets, pamplemousse rose et pétale de rose.","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Reine des forêts","description":"Herbes de Tulsi, pommes, rooibos vert, gingembre, poivre rose, cannelle et orange.","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Au bord du lac","description":"Pomme, hibiscus, citronnelle, orange, feuilles de mûres, rooibos, verveine, tilleul, anis, cannelle, amandes, morceaux de vanille, clous de girofle.","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Sencha yamato","description":"Thé vert Sencha, notes iodées et végétales douces avec une belle longueur en bouche.","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Les jardins maronniers","description":"Mélange de Oolong et thé noir à la châtaigne, aux agrumes, marrons et figues.","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tibetane garden","description":"Thé vert aux baies de goji et açaï.","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Tisane royale","description":"Feuilles de bambou, morceaux de pommes, raisins secs, morceaux de papaye, ananas et pelures de citron.","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"Boissons chaudes","hasMenuItem":[{"@type":"MenuItem","name":"Café","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Déca","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Expresso","offers":{"@type":"Offer","price":"3.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Capuccino","description":"Classique ou chantilly.","offers":{"@type":"Offer","price":"4.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Café frappé","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Chocolat chaud","description":"Chocolat blanc, lait ou noir.","offers":{"@type":"Offer","price":"4.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Irish coffee","offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Bailey's coffee","offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Italian Coffee","offers":{"@type":"Offer","price":"10.00","priceCurrency":"EUR"}}]},{"@type":"MenuSection","name":"À grignoter","hasMenuItem":[{"@type":"MenuItem","name":"Chips sel/paprika","offers":{"@type":"Offer","price":"1.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Portion Gouda","offers":{"@type":"Offer","price":"6.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Portion saucisson","offers":{"@type":"Offer","price":"7.00","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Portion de frites","offers":{"@type":"Offer","price":"2.50","priceCurrency":"EUR"}},{"@type":"MenuItem","name":"Portion mixte","offers":{"@type":"Offer","price":"8.50","priceCurrency":"EUR"}}]}]}}
+  </script>
+
+</body>
+
+</html>

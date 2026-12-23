@@ -1,0 +1,325 @@
+/* =========================================================================
+   LA SKOLA — Habillage de Noël
+   -------------------------------------------------------------------------
+   Fichier TEMPORAIRE, à retirer après les fêtes.
+   Aucun texte de la page n'est modifié : uniquement de la décoration.
+   style.css n'est pas touché. Pour revenir à la version classique, supprimer
+   la ligne <link ... noel.css> dans index.html et creations.html.
+   Copie des fichiers d'origine : dossier sauvegarde-classique/
+   ========================================================================= */
+
+:root {
+  --noel-rouge: #8E2F2A;
+  --noel-rouge-clair: #B5423B;
+  --noel-neige: #F2F6F5;
+  --ampoule-rouge: #E4574A;
+  --ampoule-or: #F0C96B;
+  --ampoule-verte: #6FB46F;
+  --ampoule-blanche: #FFF1D4;
+}
+
+/* ====================== 1. Ruban tout en haut ====================== */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 1002;
+  background: linear-gradient(90deg,
+      var(--color-primary) 0%, var(--color-gold) 22%,
+      var(--noel-rouge) 50%, var(--color-gold) 78%, var(--color-primary) 100%);
+  pointer-events: none;
+}
+
+/* ====================== 2. Guirlandes lumineuses ======================
+   Le fil est porté par l'élément, les ampoules par ::before et ::after,
+   qui clignotent en alternance.                                        */
+
+.transition-line {
+  background: linear-gradient(90deg,
+      transparent 0%, rgba(201, 169, 110, 0.55) 8%,
+      rgba(201, 169, 110, 0.55) 92%, transparent 100%) no-repeat top center;
+  background-size: 100% 2px;
+  height: 26px;
+  position: relative;
+  overflow: visible;
+}
+
+.transition-line::before,
+.transition-line::after {
+  content: '';
+  position: absolute;
+  top: 2px;
+  left: 0;
+  right: 0;
+  height: 22px;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-size: 128px 22px;
+}
+
+/* ampoules — série A (rouge + verte) */
+.transition-line::before {
+  background-image:
+    radial-gradient(circle at 20px 7px, var(--ampoule-rouge) 0 4px, transparent 5px),
+    radial-gradient(circle at 84px 7px, var(--ampoule-verte) 0 4px, transparent 5px);
+  filter: drop-shadow(0 0 5px rgba(228, 87, 74, 0.75));
+  animation: scintille-a 2.6s ease-in-out infinite;
+}
+
+/* ampoules — série B (or + blanc chaud), décalée d'un demi-temps */
+.transition-line::after {
+  background-image:
+    radial-gradient(circle at 52px 7px, var(--ampoule-or) 0 4px, transparent 5px),
+    radial-gradient(circle at 116px 7px, var(--ampoule-blanche) 0 4px, transparent 5px);
+  filter: drop-shadow(0 0 5px rgba(240, 201, 107, 0.8));
+  animation: scintille-b 2.6s ease-in-out infinite;
+}
+
+/* chaque guirlande démarre à un moment différent */
+.transition-line:nth-of-type(2n)::before { animation-delay: -0.9s; }
+.transition-line:nth-of-type(3n)::before { animation-delay: -1.7s; }
+.transition-line:nth-of-type(2n)::after  { animation-delay: -1.3s; }
+
+@keyframes scintille-a {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.35; }
+}
+@keyframes scintille-b {
+  0%, 100% { opacity: 0.35; }
+  50%      { opacity: 1; }
+}
+
+/* guirlande suspendue sous la barre de navigation */
+.navbar::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -24px;
+  height: 24px;
+  pointer-events: none;
+  background-image:
+    radial-gradient(circle at 26px 8px, var(--ampoule-rouge) 0 4px, transparent 5px),
+    radial-gradient(circle at 90px 8px, var(--ampoule-or) 0 4px, transparent 5px),
+    radial-gradient(circle at 154px 8px, var(--ampoule-verte) 0 4px, transparent 5px),
+    radial-gradient(circle at 218px 8px, var(--ampoule-blanche) 0 4px, transparent 5px),
+    linear-gradient(90deg, rgba(201, 169, 110, 0.5), rgba(201, 169, 110, 0.5));
+  background-size: 256px 24px, 256px 24px, 256px 24px, 256px 24px, 100% 2px;
+  background-repeat: repeat-x, repeat-x, repeat-x, repeat-x, no-repeat;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0;
+  filter: drop-shadow(0 0 6px rgba(240, 201, 107, 0.55));
+  animation: scintille-a 3.2s ease-in-out infinite;
+}
+
+/* ====================== 3. Neige ======================
+   Une tuile de flocons que l'on fait défiler vers le bas. */
+
+.hero-overlay::after,
+.menu-section::after,
+.raclette::before,
+.booking-section::before,
+.footer::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background-image:
+    radial-gradient(2.5px 2.5px at 34px 46px,   rgba(255, 255, 255, 0.95), transparent),
+    radial-gradient(2px 2px     at 142px 96px,  rgba(255, 255, 255, 0.75), transparent),
+    radial-gradient(1.5px 1.5px at 228px 158px, rgba(255, 255, 255, 0.85), transparent),
+    radial-gradient(3px 3px     at 76px 232px,  rgba(255, 255, 255, 0.6),  transparent),
+    radial-gradient(1.5px 1.5px at 276px 292px, rgba(255, 255, 255, 0.9),  transparent),
+    radial-gradient(2px 2px     at 188px 348px, rgba(255, 255, 255, 0.7),  transparent);
+  background-size: 320px 400px;
+  animation: neige-tombe 18s linear infinite;
+}
+
+/* vitesses différentes pour éviter l'effet « même boucle partout » */
+.menu-section::after     { animation-duration: 22s; }
+.raclette::before        { animation-duration: 15s; }
+.booking-section::before { animation-duration: 25s; }
+.footer::before          { animation-duration: 20s; }
+
+@keyframes neige-tombe {
+  to { background-position: 50px 400px; }
+}
+
+/* les sections doivent pouvoir accueillir la neige… */
+.raclette,
+.booking-section,
+.footer {
+  position: relative;
+  overflow: hidden;
+}
+
+/* …sans jamais passer devant le contenu */
+.menu-section .container,
+.raclette .container,
+.booking-section .container,
+.footer .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* neige du hero : les particules dorées deviennent des flocons qui tombent */
+.particle {
+  background: var(--noel-neige);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.6);
+  animation-direction: reverse;
+}
+
+/* ====================== 4. Touches festives ====================== */
+
+/* flocon à la place du losange des filets ornementaux */
+.ornament-line::before {
+  content: '❄';
+  font-size: 0.72rem;
+  line-height: 1;
+}
+
+/* un soupçon de rouge sur les intertitres, sauf sur fond sombre */
+.section-subtitle {
+  color: var(--noel-rouge-clair);
+}
+.menu-section .section-subtitle,
+.raclette .section-subtitle,
+.booking-section .section-subtitle {
+  color: var(--color-gold-light);
+}
+
+/* le prix du lunch pulse doucement, comme une ampoule */
+.lunchs-price {
+  animation: halo-noel 3.4s ease-in-out infinite;
+}
+@keyframes halo-noel {
+  0%, 100% { box-shadow: 0 6px 22px rgba(142, 47, 42, 0.25); }
+  50%      { box-shadow: 0 6px 30px rgba(228, 87, 74, 0.55); }
+}
+
+
+/* ====================== 5. Petits motifs de Noël ======================
+   Dessinés au trait, dans le doré de la maison. Aucun emoji, aucune image
+   à télécharger : le SVG est écrit directement dans le CSS.             */
+
+:root {
+  --motif-sapin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A96E' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 2.6 8.6 8.6h6.8L12 2.6Z'/%3E%3Cpath d='M12 7.4 6.6 15h10.8L12 7.4Z'/%3E%3Cpath d='M12 13.4 5 20.6h14L12 13.4Z'/%3E%3Cpath d='M10.9 20.6v-2.3h2.2v2.3'/%3E%3C/svg%3E");
+  --motif-cadeau: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A96E' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.4' y='10.2' width='15.2' height='10.4' rx='1'/%3E%3Cpath d='M4.4 14.2h15.2M12 10.2v10.4'/%3E%3Cpath d='M12 10.2C10 10.2 8.4 9.4 8.4 8S10.3 6 12 10.2Z'/%3E%3Cpath d='M12 10.2c2 0 3.6-.8 3.6-2.2S13.7 6 12 10.2Z'/%3E%3C/svg%3E");
+  --motif-pain-epice: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23C9A96E' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='6.2' r='3.1'/%3E%3Cpath d='M12 9.3v7.2'/%3E%3Cpath d='M5.8 12.4h12.4'/%3E%3Cpath d='M12 16.5 9.4 21M12 16.5 14.6 21'/%3E%3C/svg%3E");
+}
+
+/* le losange des filets ornementaux devient un motif, différent selon la section */
+.ornament-line::before {
+  content: '';
+  width: 32px;
+  height: 21px;
+  padding: 0;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 19px 19px;
+}
+.about .ornament-line::before           { background-image: var(--motif-sapin); }
+.raclette .ornament-line::before        { background-image: var(--motif-cadeau); }
+.booking-section .ornament-line::before { background-image: var(--motif-pain-epice); }
+
+/* petit trio au-dessus des Plats du Jour */
+.lunchs-header::before {
+  content: '';
+  display: block;
+  width: 136px;
+  height: 24px;
+  margin: 0 auto 1.4rem;
+  opacity: 0.9;
+  background-image: var(--motif-sapin), var(--motif-pain-epice), var(--motif-cadeau);
+  background-repeat: no-repeat;
+  background-position: left center, center, right center;
+  background-size: 22px 22px;
+}
+
+/* sapin discret sous la marque, en pied de page */
+.footer-brand::after {
+  content: '';
+  display: block;
+  width: 24px;
+  height: 24px;
+  margin-top: 1.1rem;
+  opacity: 0.8;
+  background: var(--motif-sapin) no-repeat center / 22px 22px;
+}
+
+/* cadeau dans le coin du bloc « Voir la carte » */
+.menu-invite::after {
+  content: '';
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 22px;
+  height: 22px;
+  opacity: 0.55;
+  background: var(--motif-cadeau) no-repeat center / 20px 20px;
+  pointer-events: none;
+}
+
+@media (max-width: 560px) {
+  .lunchs-header::before {
+    width: 112px;
+    background-size: 19px 19px;
+  }
+  .menu-invite::after {
+    top: 10px;
+    right: 10px;
+  }
+}
+
+/* ====================== Accessibilité ====================== */
+@media (prefers-reduced-motion: reduce) {
+  .particle,
+  .lunchs-price,
+  .navbar::after,
+  .transition-line::before,
+  .transition-line::after,
+  .hero-overlay::after,
+  .menu-section::after,
+  .raclette::before,
+  .booking-section::before,
+  .footer::before {
+    animation: none;
+  }
+}
+
+/* ====================== Mobile ====================== */
+@media (max-width: 560px) {
+  body::before { height: 2px; }
+
+  .transition-line { height: 20px; }
+
+  .transition-line::before,
+  .transition-line::after {
+    height: 18px;
+    background-size: 96px 18px;
+  }
+  .transition-line::before {
+    background-image:
+      radial-gradient(circle at 16px 6px, var(--ampoule-rouge) 0 3px, transparent 4px),
+      radial-gradient(circle at 64px 6px, var(--ampoule-verte) 0 3px, transparent 4px);
+  }
+  .transition-line::after {
+    background-image:
+      radial-gradient(circle at 40px 6px, var(--ampoule-or) 0 3px, transparent 4px),
+      radial-gradient(circle at 88px 6px, var(--ampoule-blanche) 0 3px, transparent 4px);
+  }
+  .navbar::after {
+    bottom: -18px;
+    height: 18px;
+    background-size: 180px 18px, 180px 18px, 180px 18px, 180px 18px, 100% 2px;
+    background-image:
+      radial-gradient(circle at 20px 6px, var(--ampoule-rouge) 0 3px, transparent 4px),
+      radial-gradient(circle at 65px 6px, var(--ampoule-or) 0 3px, transparent 4px),
+      radial-gradient(circle at 110px 6px, var(--ampoule-verte) 0 3px, transparent 4px),
+      radial-gradient(circle at 155px 6px, var(--ampoule-blanche) 0 3px, transparent 4px),
+      linear-gradient(90deg, rgba(201, 169, 110, 0.5), rgba(201, 169, 110, 0.5));
+  }
+}

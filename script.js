@@ -542,7 +542,7 @@ document.addEventListener('DOMContentLoaded', () => {
           // Fallback to images (if needed)
           menuModalContent?.classList.remove('has-html-menu');
           const img = document.createElement('img');
-          img.src = 'img/cartes-plats.webp';
+          img.src = 'img/archive/cartes-plats.webp';
           img.alt = 'Menu La Skola';
           menuModalPages.appendChild(img);
         }

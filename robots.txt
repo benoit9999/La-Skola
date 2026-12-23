@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Page de confirmation apres envoi du formulaire : inutile dans Google
+Disallow: /merci.html
+
+Sitemap: https://laskola.be/sitemap.xml

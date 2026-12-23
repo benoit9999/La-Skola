@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page introuvable — La Skola</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <style>
+    /* Page autonome : aucune dépendance externe, pour qu'elle s'affiche
+       même si le visiteur arrive par un vieux lien cassé. */
+    :root {
+      --vert: #00382C;
+      --or: #C9A96E;
+      --or-clair: #E2D1A8;
+      --creme: #F2EDE3;
+      --serif: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+      --sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      background: var(--vert);
+      color: var(--creme);
+      font-family: var(--sans);
+      text-align: center;
+    }
+
+    .boite {
+      max-width: 580px;
+      width: 100%;
+      padding: 3rem 2rem 2.6rem;
+      border: 1px solid rgba(201, 169, 110, 0.35);
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.22);
+      position: relative;
+    }
+
+    .boite::before {
+      content: '';
+      position: absolute;
+      inset: 9px;
+      border: 1px solid rgba(201, 169, 110, 0.16);
+      border-radius: 6px;
+      pointer-events: none;
+    }
+
+    .marque {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--or-clair);
+      margin: 0;
+    }
+
+    .marque span {
+      display: block;
+      margin-top: 0.4rem;
+      font-family: var(--sans);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.42em;
+      text-indent: 0.42em;
+      color: var(--or);
+    }
+
+    .filet {
+      width: 74px;
+      height: 1px;
+      margin: 1.6rem auto;
+      background: linear-gradient(90deg, transparent, var(--or), transparent);
+    }
+
+    h1 {
+      font-family: var(--serif);
+      font-size: clamp(1.6rem, 4vw, 2.2rem);
+      font-weight: 500;
+      line-height: 1.25;
+      margin: 0 0 0.9rem;
+      color: #fff;
+    }
+
+    p {
+      margin: 0 0 2rem;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.8rem;
+    }
+
+    .actions a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 48px;
+      padding: 0.8rem 1.7rem;
+      border-radius: 50px;
+      border: 1px solid var(--or);
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      background: var(--or);
+      color: #14140F;
+    }
+
+    .actions a.vide {
+      background: transparent;
+      color: var(--or-clair);
+    }
+
+    .actions a:hover,
+    .actions a:focus-visible {
+      background: var(--or-clair);
+      color: #14140F;
+    }
+
+    .contact {
+      margin: 2rem 0 0;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.6);
+    }
+
+    .contact a {
+      color: var(--or-clair);
+    }
+
+    @media (max-width: 480px) {
+      .boite { padding: 2.2rem 1.2rem 2rem; }
+      .actions { flex-direction: column; align-items: stretch; }
+    }
+  </style>
+</head>
+
+<body>
+  <main class="boite">
+    <p class="marque">La Skola<span>Brasserie</span></p>
+    <div class="filet"></div>
+
+    <h1>Cette page n'existe plus</h1>
+    <p>
+      Notre site a été entièrement refait. Le lien que vous avez suivi date de
+      l'ancienne version — mais tout est toujours là, juste à côté.
+    </p>
+
+    <div class="actions">
+      <a href="/carte/index.html">Voir la carte</a>
+      <a class="vide" href="/index.html">Aller à l'accueil</a>
+    </div>
+
+    <p class="contact">
+      Une question ? <a href="tel:+3210227868">010 22 78 68</a> ·
+      <a href="mailto:info@laskola.be">info@laskola.be</a>
+    </p>
+  </main>
+</body>
+
+</html>
