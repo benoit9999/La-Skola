@@ -1,0 +1,42 @@
+# =========================================================================
+#  La Skola — configuration du serveur (OVH / Apache)
+#  Mise en place le 18/12/2026 : page d'erreur, anciennes adresses, SEO.
+# =========================================================================
+
+# ---------- Page d'erreur aux couleurs du site ----------
+ErrorDocument 404 /404.html
+
+# ---------- Pas de listage des dossiers ----------
+Options -Indexes
+
+RewriteEngine On
+
+# ---------- Adresse unique : https:// sans www ----------
+# Les deux conditions doivent etre vraies : pas de boucle possible si OVH
+# signale le HTTPS par l'une ou l'autre methode.
+# En cas de redirection en boucle, supprimer ces trois lignes.
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^ https://laskola.be%{REQUEST_URI} [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^www\.laskola\.be$ [NC]
+RewriteRule ^ https://laskola.be%{REQUEST_URI} [R=301,L]
+
+# ---------- Anciennes adresses WordPress ----------
+# Confirmees comme encore referencees par Google.
+RewriteRule ^la-skola-en-images/?$   https://laskola.be/creations.html      [R=301,L]
+RewriteRule ^contact(/.*)?$          https://laskola.be/index.html#contact  [R=301,L,NE]
+
+# Anciens libelles probables, par securite. Aucun risque : ces adresses
+# n'existent pas sur le nouveau site. /carte/ n'est PAS touche.
+RewriteRule ^(accueil|home)/?$                        https://laskola.be/index.html          [R=301,L]
+RewriteRule ^(menu|la-carte|notre-carte|carte-des-vins)/?$  https://laskola.be/carte/index.html [R=301,L]
+RewriteRule ^(galerie|photos|nos-creations|creations)/?$    https://laskola.be/creations.html  [R=301,L]
+RewriteRule ^(evenements|events|privatisation)/?$     https://laskola.be/index.html#events   [R=301,L,NE]
+RewriteRule ^(reservation|reserver|reservations)/?$   https://laskola.be/index.html#contact  [R=301,L,NE]
+RewriteRule ^(lunch|lunchs|plat-du-jour|plats-du-jour)/?$   https://laskola.be/index.html#lunchs [R=301,L,NE]
+RewriteRule ^(a-propos|about|le-restaurant)/?$        https://laskola.be/index.html#about    [R=301,L,NE]
+
+# ---------- Restes techniques de WordPress ----------
+RewriteRule ^(wp-admin|wp-login\.php|wp-content|wp-includes|xmlrpc\.php) https://laskola.be/404.html [R=410,L]
+RewriteRule ^(feed|comments/feed)/?$ https://laskola.be/index.html [R=301,L]

@@ -1,0 +1,34 @@
+name: Mise en ligne
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+concurrency: mise-en-ligne
+jobs:
+  ftp:
+    runs-on: ubuntu-latest
+    env:
+      FTP_SERVEUR: ${{ secrets.FTP_SERVEUR }}
+    steps:
+      - name: Accès FTP pas encore configurés
+        if: env.FTP_SERVEUR == ''
+        run: echo "::warning::Les secrets FTP ne sont pas encore remplis, rien n'est envoyé."
+      - name: Récupérer le site
+        if: env.FTP_SERVEUR != ''
+        uses: actions/checkout@v4
+      - name: Envoyer sur le serveur
+        if: env.FTP_SERVEUR != ''
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVEUR }}
+          username: ${{ secrets.FTP_UTILISATEUR }}
+          password: ${{ secrets.FTP_MOT_DE_PASSE }}
+          server-dir: ${{ secrets.FTP_DOSSIER }}
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            .claude/**
+            README.md
+            **/*.php
+            **/.htaccess
